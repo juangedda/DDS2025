@@ -1,0 +1,24 @@
+{
+  "name": "portafolio_400746_gedda",
+  "version": "1.0.0",
+  "description": "Proyecto de prueba",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://labsys.frc.utn.edu.ar/gitlab/desarrollo-de-software1/proyectos2025/3k6/portafolio_400746_gedda.git"
+  },
+  "keywords": [
+    "\"utn\""
+  ],
+  "author": "yo",
+  "license": "ISC",
+  "type": "module",
+  "dependencies":{
+    "fetch": "^1.1.0",
+    "mode": "^0.3.2"
+  }
+}
