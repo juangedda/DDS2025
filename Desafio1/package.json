@@ -1,0 +1,19 @@
+{
+  "name": "desafio1",
+  "version": "1.0.0",
+  "description": "package para el desafío 1",
+  "main": "Desafío-1-Gedda-400746.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node Desafío-1-Gedda-400746.js"
+  },
+  "author": "Gedda Juan Ignacio",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "seedrandom": "^3.0.5"
+  },
+  "devDependencies": {
+    "eslint": "^9.24.0"
+  }
+}
