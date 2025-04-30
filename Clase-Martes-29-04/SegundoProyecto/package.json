@@ -12,6 +12,8 @@
   "dependencies": {
     "expres": "^0.0.5",
     "express": "^5.1.0",
+    "fetch": "^1.1.0",
+    "mode": "^0.3.2",
     "nodemon": "^3.1.10"
   }
 }
