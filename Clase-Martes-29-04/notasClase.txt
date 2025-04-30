@@ -1,0 +1,53 @@
+API
+
+Tipos de peticiones: 
+Verbos/Verbs (HTTP): 
+GET (obtener recursos)
+- Headers
+- No tiene body
+
+POST (enviar información / insert)
+- Headers
+- Tiene body
+
+PUT (enviar información / actualización)
+- Headers
+- Tiene body
+
+DELETE
+- Headers
+- No tiene body
+
+
+
+POSTMAN ---> se usa para gestionar peticione HTTP.
+Cosas importantes: tipo de petición, URL, Header y petición
+
+Body: contenido (json, texto, js, etc. Por lo general JSON vía RAW).
+Headers: diccionario (arrays de clave-valor). Sirven para autentificar las APIs.
+
+*********************************************************************************
+
+Creación de API:
+
+Primeros dos pasos:
+importar HTTP ---> para levantar un servidor
+importar servicio
+
+Libreria para documentar APIs: SWAGGER ---> sirve para probarlas
+
+Endpoint --->
+
+CORS ---> validación de seguridad
+
+Parcial ---> sí o sí get y post. 
+Post tiene info x body 
+
+
+EXPRESS ---> Paquete npm para generar APIs 
+
+
+
+query params ---> cuando se pone un ID de un elemento ---> LOCALHOST:3000/USUARIOS/1/45403380/2025
+query strings ---> cuando se especifica de una sin ir separando x IDs ---> LOCALHOST:3000/USUARIOS?DNI=45403380&AÑO=2025
+
