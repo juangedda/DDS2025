@@ -6,6 +6,6 @@ export const getArticuloById = (req, res) => {
 
     catch(e){
         console.log(e)
-        res.status(500).json
+        res.status(500).json({message: "Error"})
     }
 }
