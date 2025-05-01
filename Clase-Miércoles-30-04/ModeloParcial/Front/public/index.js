@@ -8,15 +8,15 @@ async function recuperarReservas() {
         url = url + "?jugador=" + nombreJugador
     }
     const respuesta = await fetch(url)
-    const data = respuesta.json()
+    const data = await respuesta.json()
 
 
     // cargar dinamicamente la tabla
     data.forEach(x => {
         $tbody.innerHTML += `
         <tr>
-            <td>${element.id}</td>
-            <td>${element.jugador}</td>
+            <td>${element.idReserva}</td>
+            <td>${element.nombre}</td>
             <td>${element.cancha}</td>
             <td>${element.pagada?"SI":"NO"}</td>
         </tr>
