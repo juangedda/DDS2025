@@ -1,7 +1,7 @@
 import { sequelize } from "../data/conexionDB.js";
 import { DataTypes } from "sequelize";
 
-export const Reserva = await sequelize.define("Reserva", {
+export const Reserva = sequelize.define("Reserva", {
     idReserva: {
         type: DataTypes.INTEGER,
         primaryKey: true,
