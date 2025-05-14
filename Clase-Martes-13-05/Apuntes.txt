@@ -1,0 +1,19 @@
+Json Web Token ---> jwd.io
+
+EJ: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30
+
+Esto nos da el acceso a toda la información que se desea tener guardada.
+Debe tener una key que se utiliza para desencriptar el token y poder trabajar sobre esa información
+
+Se utiliza mucho en los log-in de las páginas
+
+npm i jsonwebtoken ---> para trabajar con los tokens
+
+npm i dotenv ---> acceder a variables de configuración
+
+*******************************************************************************************************************************
+
+DESDE EL MIDDLEWARE SE TIENE QUE ACCEDER A LA BASE DE DATOS
+
+
+
