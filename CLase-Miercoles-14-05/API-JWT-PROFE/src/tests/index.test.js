@@ -8,6 +8,9 @@ describe("GET /api/productos/:id", function () {
     it("Respuesta OK codigo 200 con un objeto encontrado ", async () => { // alternativa que busca un producto y lo obtiene
         const res = await request("localhost:3000").get(
             "/api/productos/1"
+
+            // CAMBIAR LA PETICIÓN HTTP PARA QUE EMVÍE JWT TOKEN (apunte)
+
         )
         expect(res.statusCode).toEqual(200)
         expect(res.headers["content-type"]).toEqual("application/json; charset=utf-8");

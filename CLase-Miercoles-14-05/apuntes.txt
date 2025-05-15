@@ -73,9 +73,9 @@ Entonces en el POST irá:
     "pass": "admin123"
 }
 
-Al inciar sesión esto nos dará la id y el jwtoken en el public
+Al inciar sesión esto nos dará la id y el jwt token en el public
 
-Para ver la información del jwtoken, copiar la cadena y pegarla en jwt.io
+Para ver la información del jwt token, copiar la cadena y pegarla en jwt.io
 Nos dará la información del usuario, el rol, la fecha en la que se creó y la fecha en la que expira el token
 
 Se puede verificar todo esto en el public.js y el jwt.js dados en el ejemplo
@@ -105,4 +105,25 @@ Instalar jest y supertest ---> npm i jest supertest
 A PARTIR DE CARPETA tests ES LO NUEVO DE LA CLASE
 
 
-runnear test ---> abrir otra terminal y npm test (el test en el json debe decir "jest")
+RUNNEAR TEST:
+1. npm run dev (runnear la API)
+2. abrir otra terminal y npm test (el test en el json debe decir "jest")
+
+ERROR TEST por tener cosas en module y otras en commonjs
+
+1. npm install --save-dev @babel/preset-env @babel/core babel-jest
+
+2. Crear archivo babel.config.json con:
+
+{
+    "presets": [
+        "@babel/preset-env"
+    ]
+}
+
+
+El test creado en clase debería funcionar si sacamos el autorizar, si lo comentamos en el private pasa los dos tests
+Para que pase por el autorizar debería cambiar los test y setear que el header tenga el authorization con el bearer y el token
+con .set("Authorization", "Bearer <token>") al final del get 
+
+Si no se sabe el token tener una variable y verificar etcetcetcetc
