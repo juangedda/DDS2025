@@ -1,0 +1,108 @@
+TESTING ---> Jtest
+
+1. Introducción
+Materiales adicionales ---> 3k6 ---> clase16.pdf
+
+2. Testing de API que "hicimos" ayer
+Materiales adicionales ---> 3k6 ---> jwt-api complete.rar
+
+******************************************************************************************************************************
+
+MIDDLEWARE ---> validación de datos, seguridad, manejo de errores
+
+******************************************************************************************************************************
+
+INTRODUCCIÓN 
+
+Testear ---> mandar peticiones a través de postman, o por herramientas de JS por programación (Jtest)
+Sirve para probar que el programa funcione de la forma esperada según lo especificado en sus requerimientos.
+
+Testing Funcional 
+- Testing unitario: probar func x func, agarrar componentes y crear casos de prueba
+- Testing de integración: circuitos de prueba. Validar que las funcionalidades están todas programadas
+- Prueba de sistema: validar todos los circuitos integrales
+- Test de aceptación: se hace a través del cliente. Ver que todas las cosas funcionen bien
+
+Testing No Funcional
+- Test de carga
+- Test de volumen
+- Test de usabilidad
+- Test de respuesta
+
+TDD ---> Desarrollo Guiado por Testing
+Primero diseñar el test, despúes codificarla y luego refactorizarla si es necesario.
+
+
+HERRAMIENTAS EN JS
+
+Jtest:
+npm install -g test
+Permite hacer pruebas de peticiones (en APIs)
+Programar peticiones: tener una libreria con la capacidad de hacer request y que los llene de valores
+Si lo que voy a probar se llama "index.js", la prueba se debe llamar "index.test.js"
+En el json ---> "test": "jest"
+
+Cuando se programa el testing la idea es que se recorran todos los flujos de un Caso de Uso y que se reciban los casos esperados
+Se describe el escenario principal y se piensa en todo lo que puede pasar.
+Para x escenario se piensa una función y tiene un "it" que es como se refleja un escenario particular en código.
+Primero se codea qué se quiere que ocurra, y luego qué se espera que suceda (expect).
+Si no suceden los expect, el test falló.
+
+
+*******************************************************************************************************************************
+
+API Rest ---> No devuelve HTML, devuelve json
+
+Usualmente tiene dos rutas, una pública (/public) y principal que te dice que la API está funcionando.
+Seguramente tenga un /login que devolverá el id del usuario y un token. En el público puede tener el frontend.
+Luego tendrá una ruta privada (/api), que tendrá las listas de productos y usuarios x ejemplo, a lo que solo podrán acceder quienes
+estén autenticados y tengan el rol necesario (admin o lo q sea)
+
+El login va por Post
+
+Para probar un login en POSTMAN
+Seleccionar post ---> http://localhost:3001/public/login
+Seleccionar body ---> raw ---> colocar entre llaves los datos necesarios para hacer el login (ver mediante BDD)
+
+En este caso en la BDD en productos se encuenta el mail necesario y la password para iniciar sesión como admin
+
+Entonces en el POST irá:
+
+{
+    "email": "admin@api.com"
+    "pass": "admin123"
+}
+
+Al inciar sesión esto nos dará la id y el jwtoken en el public
+
+Para ver la información del jwtoken, copiar la cadena y pegarla en jwt.io
+Nos dará la información del usuario, el rol, la fecha en la que se creó y la fecha en la que expira el token
+
+Se puede verificar todo esto en el public.js y el jwt.js dados en el ejemplo
+
+Para seguir probando:
+
+POSTMAN ---> GET ---> http://localhost:3001/api/productos
+
+Mediante un middleware solo nos permitirá acceder si se cumple la autorización 
+(se encuentra en el router private y el autorizarJwt)
+
+Entonces en el GET en headers (en postman) clickeamos en Authorization en ingresamos: 
+Bearer <token del jwt de la petición anterior (sin los <>)>
+y esto nos tiene que devolver los productos
+
+Función autorizar: toma el header Authorization en un token, si no existe tira error 401. Si existe:
+                   hace un split de este token volviendolo un array, lo popea (borra el primer elem y devuelve el que sigue,
+                   que es lo mismo que poner [1]). Luego verifica que este string que nos devuelve luego de ser popeado sea el
+                   correcto. Si está verificado y existe, procede con un next(). Si no, tirará error.
+                   El next() hace que pase al próximo middleware hasta llegar al manejador de la petición.
+
+--------
+
+PARA TRABAJAR CON TESTING:
+Instalar jest y supertest ---> npm i jest supertest
+
+A PARTIR DE CARPETA tests ES LO NUEVO DE LA CLASE
+
+
+runnear test ---> abrir otra terminal y npm test (el test en el json debe decir "jest")
