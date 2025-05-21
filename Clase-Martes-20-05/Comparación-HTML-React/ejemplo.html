@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            button{
+                padding: 0.5rem 1 rem;
+                font-size: 1rem;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>App ejemplo con contador</h1>
+    <h2 id="saludo">Hola, estudiantes</h2>
+    <p id="contador">Has hecho click 0 veces</p>
+    <button id="btnIncrementar">Incrementar contador</button>
+
+    <script>
+        let contador = 0
+
+        const contadorELemen = document.getElementById("contador")
+        const btnIncrementar = document.getElementById("btnIncrementar")
+
+        function actualizarVIsta(){
+            contadorELemen.textContent = `Has hecho click ${contador} veces`
+            document.title = `Contador: ${contador}`
+        }
+
+        btnIncrementar.addEventListener("click", function(){
+            contador++
+            actualizarVIsta()
+        })
+    </script>
+</body>
+</html>

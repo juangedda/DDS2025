@@ -1,0 +1,35 @@
+REACT ---> librería de javascript 
+
+Framework: marco de trabajo (estructura donde se debe seguir todo a rajatabla)
+Librería: plantillas
+
+NEXTJS ---> Framework de React. Permite hacer APIs
+
+3 Frameworks más grandes: React, Angular, VueJS (aunque react y vue sean librerías)
+
+La característica más importante de React es que trabaja con componentes. 
+
+Componentes: elementos de la página que pueden ser reutilizables. Reciben parámetros llamados PROX, donde se podrá llamar a APIs,
+ejecutar funciones, etc. Se escriben una sola vez y luego se reutilizan a partir de ese código.
+Un componente puede tener adentro otros componentes.
+
+COMANDO ORIGINAL PARA INICIAR CON APLICACIÓN REACT ----> npx create-react-app "nombreDeApp" (este comando está deprecado)
+Para usarlo por primera vez, antes se debe usar el comando npm install -g create-react-app
+Actualmente se usa un comando distinto, pero este es el comando original (lo usamos como introducción)
+
+Esto descarga una carpeta con un json y sus módulos instalados + una carpeta src con las fuentes y una carpeta public que puede
+ser accedida desde afuera, y tiene un index.html que es el punto de partida.
+
+Por react las peticiones solo actualizan las cosas que son necesarias en el momento.
+
+
+EL HTML tiene un div con un id root, donde se inicia la creación de la página.
+
+
+En src tenemos un index.js que obtiene el elemento root, que sale de este div del HTML. Este recibe los datos del APP.js
+
+App.js tiene una función que tiene el HTML que necesitamos.
+
+Los archivos no deben estar en .js, deben tener la extensión .jsx
+
+Cada componente tiene su archivo css, o sea que cada componente tiene su propio css.
