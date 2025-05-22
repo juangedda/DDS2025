@@ -1,8 +1,13 @@
 import './App.css'
+import Consulta from './components/Consulta'
 
 function App() {
 
-  return 
+  return (
+    <>
+      <Consulta></Consulta>
+    </>
+  )
 }
 
 export default App
