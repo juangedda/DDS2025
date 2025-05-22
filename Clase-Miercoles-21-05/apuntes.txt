@@ -1,0 +1,46 @@
+Aplicaciones:
+Back ---> usa express que corre sobre nodejs
+Front ---> usa React que corre sobre nodejs
+
+
+REACT 
+
+Cómo crear un proyecto: 
+A1: npx create-react-app "nombreDeApp" (mediante React)
+A2: npm create vite@latest ---> nombreDeApp ---> nombreDePackage ---> React ---> JavaScript ---> cd nombreDeApp ---> npm install
+    y luego npm run dev (mediante Vite)
+
+Vite es un administrador de plantillas, en este caso, de una plantilla de React optimizada. Genera todo el código (scaffolding)
+
+Idea: Componentes 
+a. Mediante clases
+b. Mediante funciones ---> Este es el tipo de componentes que vamos a hacer
+
+Tienen HTML y JS. Se modulariza la interfaz en fragmentos de HTML.
+
+Una aplicación React es una SPA (Simple Page Application). Tiene un solo archivo HTML llamado index en una carpeta public,
+que tiene todo lo que se necesite, pero tiene un div que tiene un ID: "root".
+React renderiza cosas dentro de un componente principal llamado "App.jsx".
+
+React tiene un DOM Virutal que lleva una copia de lo que se tiene en la App, y cuando detecta un cambio de estado mediante 
+un algoritmo de conciliación detecta qué parte cambió y la renderiza devuelta. Hay un intercambio constante entre la App.jsx y el DOM
+
+Un caso de uso es un componente ---> la descripción de caso de uso será el código.
+
+**************************************************************************************************************************************
+
+VITE 
+
+La carpeta public es para imágenes, JSON, css, y demás cosas que se accedan x url.
+EL HTML se encuentra en la carpeta base.
+En src siempre debe haber una carpeta components. El index.jsx acá es el main.jsx 
+Los archivos de componentes deben arrancar en mayúscula como las clases.
+
+React tiene un nodemon interno que actualiza las cosas en tiempo real.
+
+En una composición de objetos, se crea primero el contenido y luego el contenedor
+
+**************************************************************************************************************************************
+
+Renderizado condicional: devolver un div con una condición
+
