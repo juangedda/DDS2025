@@ -1,3 +1,33 @@
 ENRUTAMIENTO ---> URLS
 
 https:abc/hola/a ---> esto es una ruta
+
+Crear un proyecto nuevo con Vite
+1. Ejecutar el comando de creación:
+npm create vite@latest
+2. Se pedirá que se ingrese el nombre del proyecto, por ejemplo:
+Proyect name: » "mi-app-react""
+3. Elegir el framwork:
+✔ Select a framework: » React
+4. Elegir el lenguaje:
+✔ Select a variant: » JavaScript
+
+(pq me lo olvidé)
+
+PARA TRABAJAR CON ROUTERS: npm install react-router-dom
+
+OBJETIVO: Agregar una barra superior, que luego sea una barra lateral de menú
+
+Toda aplicación que utilice React tendrá en la pag principal la definición de las rutas y tendrá un elemento router
+
+
+
+AGREGAR BOOTSTRAP EN REACT
+
+Instalar paquete: npm install bootstrap
+y para íconos: npm install bootstrap-icons
+
+Y luego en main.jsx:
+import "bootstrap/dist/css/bootstrap.min.css"
+import "bootstrap-icons/font/bootstrap-icons.css"
+
