@@ -31,6 +31,12 @@ export default function Consulta() {
             { codigo: 3, nombre: 'TEST 3', marca: 'Acme', stock: 5 }
         ]
     }
+
+    const onAceptar = (data) => {
+        setFilas([...filas, data]) // le pasa el vector, copia del anterior (... representan su estado anterior), y el elem nuevo
+        setModo("Consulta")
+    } 
+
     return (
         <div className='container'>
             {/*<Filtro consultar={filtrar}></Filtro>
@@ -72,7 +78,7 @@ export default function Consulta() {
 
             {
                 modo !== "Consulta" && (
-                    <Formulario setModo={setModo}></Formulario>
+                    <Formulario setModo={setModo} onAceptar={onAceptar}></Formulario>
                 )
             }
         </div>
