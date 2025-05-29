@@ -1,0 +1,63 @@
+ENRUTAMIENTO
+
+
+En una ruta (componente) puede haber dentro otra ruta que sea otro componente.
+
+<BrowserRouter>
+    <Routes>
+        <Route>
+            <Route/>
+        </Route>
+    </Routes>
+</BrowserRouter>
+
+Ej: /inicio/Consulta (en ConsultaFront)
+
+Sirven para que no se recarge toda la página al momento de entrar a otro componente, si no que se renderiza solo lo necesario.
+
+Se debe agregar el componente <outlet/> dentro del componente padre para cambiar dentro de /inicio
+
+useNavigate ---> hook para hacer navegación x programación (pasar de una ruta a otra)
+
+useLocation ---> hook p/saber de dónde vengo y dónde estoy
+
+useEffect ---> p/inicializar con un valor
+
+
+********************************************************************************************************************************
+
+
+COMUNICACIÓN ENTRE COMPONENTES ---> Mediante props directo (de padre a hijo)
+                               ---> Por una función callback (de hijo a padre), también mediante props. Ej: Login de ConsultaFront
+                               ---> Por Context (no es por props)
+
+Context: es un contexto en el componente padre que luego los hijos tendrán acceso. Son funciones, se implementan a través
+         de React. Son Hooks. Cuando el anidamiento es muy profundo, se usa este método.
+
+
+PARTES DE UNA RUTA
+
+- Path: "/elemento"
+
+- Element: {condiciones} 
+           (entre llaves pq es JS)
+
+******************************************************************************************************************************
+
+
+MANEJO DE FORMULARIOS MEDIANTE ESTADOS (State)
+
+Cada campo del formulario es un estado, si tiene dos cajas y un botón, cada caja será un estado y tendrá su propia variable interna
+Permite corresponder estados del componente con los datos del formulario
+
+onChange ---> permite guardar lo que vaya ingresando el usuario en la caja del formulario
+
+********************************************************************************************************************************
+
+ADMINLTE ---> Open source de frontend con paginas lindas
+
+RENDERIZADO CONDICIONAL: si la variable es igual al estado deseado y el html es igual a lo que se quiere dibujar,
+                         si no es igual, muestra el otro html
+
+ESCRIBIR RÁPIDO UN COMPONENTE: rcf ---> enter 
+
