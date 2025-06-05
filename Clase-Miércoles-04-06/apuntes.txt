@@ -1,0 +1,123 @@
+COSAS DE REPASO
+
+ES7 ---> Extensión con accesos rápidos para crear componentes (rcf)
+Bootstrap en parcial ---> Poner link en index.html de Vite 
+Borrar index.css y app.css en src y en respectivos archivos
+
+Renderizado condicional: no pueden haber dos componentes al mismo tiempo, entonces:
+
+const [accion, setAccion] = useState("C") ---> C de Consulta (o sea la tabla)
+
+
+    return (
+    <>
+        <div className='Container'>
+
+            { accion === "C" && (<Tabla></Tabla>) }
+            { accion !== "C" && (<Registro></Registro>) }
+        </div>
+    </>
+
+El estado luego cambiará desde la tabla mediante una función que en este caso le damos como prop a la misma.
+En el momento que se desee cambiar de estado, que será cuando se apriete el botón nuevo, se ejecutará la función
+handleOnClick que realizará el setAccion
+
+export default function Tabla({setAccion}) {
+    const handleOnClick = () => {
+        setAccion("R") ---> cambia el estado a R d Registro
+    }
+
+<button onClick={handleOnClick} className='btn btn-succes'>Nuevo</button>
+
+
+Crear tabla x React ---> 
+
+<tbody>
+        {
+                items.map((elemento, indice) => {
+                    return(
+                        <tr key={indice}>
+                            <td>{elemento.nombre}</td>
+                            <td>{elemento.tipo}</td>
+                            <td>{elemento.precio}</td>
+                            <td>{elemento.marca}</td>
+                            <td>{elemento.a_reponer==="N" ? "No" : "Sí"}</td>
+                        </tr>
+                    )
+                })
+        }
+</tbody>
+
+TODO LO QUE SE DIBUJA DEBE TENER UN ESTADO, O SEA UN SET QUE CAMBIE ESOS VALORES LUEGO
+
+
+*******************************************************************************************************************************
+
+FORMULARIOS
+
+Dos técnicas:
+
+1. Que el componente tenga tantos estados como campos de formulario:
+    Manejar un formulario se puede realizar mediante el cambio de estado del formulario
+    mediante: onChange={(event) => {setFiltro(event.target.value)}}
+
+2. Usar una librería.
+
+
+********************************************************************************************************************************
+
+AXIOS ---> dependencia que nos permite ir al backend de forma sencilla.
+
+npm i axios
+
+Es el reemplazo de Fetch. Resuelve mucho más elegante las comunicaciones get, post, put, delete.
+Tiene mayor compatibilidad con navegadores.
+
+axios.get(url[, config])
+axios.post(url, data[, config])
+axios.put(url, data[, config])
+axios.delete(url[, config])
+
+La URL será la ruta.
+Buscarla en la carpeta del backend/routes/routes.js ---> buscar la url y prestarle atención a su query.
+Luego ver si en app le agrega otro patrón más.
+
+EJEMPLO DE GET: 
+URL ---> http://localhost:400/productos
+
+const handleFiltrarClick = async () => {
+        // llamar a la API y llenar la tabla
+        try {
+            const {data} = await axios.get("http://localhost:4000/productos");
+            setItems(data)
+           } catch (error) {
+            console.error('Error al obtener los datos:', error);
+            throw error;
+        }
+        
+    }
+
+Para un filtro: el componente debe tener un estado que sea el filtro.
+
+Cada vez que cambie la caja, debe cambiar el filtro. En el input irá un onChange={(event) => {setFiltro(event.target.value)}}
+
+Entonces, si tenemos un estado filtro que cambia cuando se ingresa en la caja un valor, podemos hacer lo siguiente:
+
+    const handleFiltrarClick = async () => {
+        // llamar a la API y llenar la tabla
+
+        let url = "http://localhost:4000/productos"
+
+        if(filtro){
+            url = url + filtro
+        }
+
+        try {
+            const {data} = await axios.get(url);
+            setItems(data)
+           } catch (error) {
+            console.error('Error al obtener los datos:', error);
+            throw error;
+        }
+        
+    }
