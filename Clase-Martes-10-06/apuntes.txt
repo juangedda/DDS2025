@@ -1,0 +1,6 @@
+- Crear servicios
+- Crear componentes
+- Simular devolución de APIs
+- Login y validación
+- Data productos
+- Visuales
