@@ -1,0 +1,42 @@
+import React from "react";
+import { Link } from "react-router-dom";
+
+export default function Consulta({ rows, onVolver }) {
+  return (
+    <>
+      <div className="container">
+        <h5>Consulta</h5>
+        <table className="table table-striped">
+          <thead>
+            <tr>
+              <th>Dni</th>
+              <th>Fecha ingreso</th>
+              <th>Fecha salida</th>
+              <th>Tipo de servicio</th>
+              <th>Huespedes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows && rows.map((e, index) => {
+                return (
+                  <tr key={index + 1}>
+                    <td>{e.Dni}</td>
+                    <td>{e.FechaIngreso}</td>
+                    <td>{e.FechaSalida}</td>
+                    <td>{e.TipoEstadia}</td>
+                    <td>{e.Huespedes}</td>
+                  </tr>
+                );
+              })}
+          </tbody>
+        </table>
+        <button className="btn btn-secondary" onClick={onVolver}>
+          Volver
+        </button>
+        <Link className="btn btn-primary" to="/">
+          Volver al menu
+        </Link>
+      </div>
+    </>
+  );
+}
