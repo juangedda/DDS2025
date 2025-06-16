@@ -1,0 +1,153 @@
+conexionBDD.js
+
+import { Sequelize } from "sequelize"
+
+const sequelize = new Sequelize("Conjunto", "", "", {
+    dialect: "sqlite",
+    storage: "./conjunto.db"
+})
+
+export default sequelize
+
+************************************************************************************
+
+modelsConjunto.js
+
+import sequelize from "../data/conexionBDD.js"
+import {DataTypes} from "sequelize"
+
+const Conjunto = sequelize.define("conjunto", {
+    idConjunto: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true
+    },
+    nombreConjunto: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: {len: [1, 30]}
+    },
+    validacion: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false
+    }
+},
+{
+    sequelize,
+    timestamps: false
+})
+
+export default Conjunto
+
+**********************************************************************************************
+
+serviceConjunto.js
+
+import Conjunto from "../models/modelsConjunto.js"
+import { Op } from "sequelize"
+
+async function getAll(){
+    return await Conjunto.findAll()
+}
+
+async function getAllByParametro(parametro){
+    return await Conjunto.findAll({
+        where: {parametro: {[Op.like]: `${parametro}`}}
+    })
+}
+
+export default {getAll, getAllByParametro}
+
+****************************************************************************************************
+
+routesConjunto.js
+
+import service from "../service/serviceConjunto.js"
+import Express from "express"
+
+const router = Express.Router()
+
+router.get("/conjunto", async (req, res) => {
+    const parametro = req.query.parametro
+
+    if(parametro != undefined && parametro != ""){
+        const data = await service.getAllByParametro(parametro)
+        res.json(data)
+    } else {
+        const data = await service.getAll()
+        res.json(data)
+    }
+})
+
+export default router
+
+*****************************************************************************************************
+
+app.js
+
+import Express from "express"
+import Cors from "cors"
+import data from "./Back/data/conexionBDD.js"
+import sequelize from "./Back/data/conexionBDD.js"
+import Conjunto from "./Back/models/modelsConjunto.js"
+import router from "./Back/routes/routesConjunto.js"
+
+const app = Express()
+app.use(Express.json())
+app.use(Cors())
+app.use(router)
+
+async function insertarDatosBDD(){
+    await data.sync({force: true})
+    await Conjunto.bulkCreate([
+        {
+            nombreConjunto: "a",
+            validacion: true
+        },
+        {
+            nombreConjunto: "b",
+            validacion: false
+        }
+    ])
+}
+
+insertarDatosBDD().then(() => {
+    app.listen(3000, async () => {
+        await sequelize.sync()
+        console.log("Escuchando en puerto 3000)
+    })
+})
+
+**************************************************************************************************
+
+index.js
+
+async function recuperarConjuntos() {
+    const $paramConjunto = document.getElementById("paramConjunto")
+    const nombreLugar = $paramConjunto.value.trim()
+    const $tbody = document.getElementById("idTBODY")
+    $tbody.innerHTML = ""
+    let url = "http://localhost:3001/conjunto"
+
+    if (nombreLugar){
+        url = url + "?paramConjunto=" + paramConjunto
+    }
+    const respuesta = await fetch(url)
+    const data = await respuesta.json()
+
+
+    data.forEach(x => {
+
+        $tbody.innerHTML += `
+        <tr>
+            <td>${x.id}</td>
+            <td>${x.nombre}</td>
+            <td>${x.fecha}</td>
+            <td>${x.lugar}</td>
+            <td>${x.enlace}</td>
+        </tr>
+        `
+    });
+
+
+}
