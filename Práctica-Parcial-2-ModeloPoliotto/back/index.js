@@ -27,6 +27,20 @@ app.post('/reservas', async (req, res) => {
     }
 });
 
+app.put("/reservas/:Id", async (req,res) => {
+        try{
+            const actualizar = await service.updateReserva(req.params.Id, req.body)
+            if (actualizar){
+                res.json(actualizar)
+            } else{
+                res.status(400).json.send({mensaje: 'Error'})
+            }
+        }catch(error){
+            console.log(error)
+            res.status(500).send({mensaje: 'Ha ocurrido un error interno.'})
+        }
+})
+
 app.listen(3001, () => {
     console.log("Servidor iniciado en el puerto 3001");
 });

@@ -4,6 +4,7 @@ import sequelize from "../models/database.js"
 const getAll = async () => {
     const resultado = await sequelize.models.Reservas.findAll({
         attributes: [
+            "Id",
             'Dni',
             'FechaIngreso',
             'FechaSalida',
@@ -40,7 +41,14 @@ const create = async (reserva) => {
 
 }
 
+async function updateReserva(Id, data) {
+        const response = await sequelize.models.Reservas.findByPk(Id);
+        if (!response) return null;
+        return await response.update(data);
+    }
+
 export default  {
     getAll,
     create,
+    updateReserva
 }

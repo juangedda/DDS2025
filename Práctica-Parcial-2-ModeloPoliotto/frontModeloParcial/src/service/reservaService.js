@@ -21,4 +21,4 @@ async function saveReserva(data) {
     return response.data;
 }
 
-export default {getReservas, saveReserva}
+export default {getReservas, saveReserva, saveReserva}

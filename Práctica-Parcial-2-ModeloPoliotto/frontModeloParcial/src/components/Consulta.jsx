@@ -1,7 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-export default function Consulta({ rows, onVolver }) {
+export default function Consulta({ rows, onVolver, setItem, setAction}) {
+  const handleModificar = (e) => {
+    setItem(e)
+    setAction("M")
+  }
+
+
   return (
     <>
       <div className="container">
@@ -14,6 +20,7 @@ export default function Consulta({ rows, onVolver }) {
               <th>Fecha salida</th>
               <th>Tipo de servicio</th>
               <th>Huespedes</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -25,6 +32,9 @@ export default function Consulta({ rows, onVolver }) {
                     <td>{e.FechaSalida}</td>
                     <td>{e.TipoEstadia}</td>
                     <td>{e.Huespedes}</td>
+                    <td>
+                      <button className="btn btn-primary" onClick={() => {handleModificar(e)}}>Modificar</button>
+                    </td>
                   </tr>
                 );
               })}

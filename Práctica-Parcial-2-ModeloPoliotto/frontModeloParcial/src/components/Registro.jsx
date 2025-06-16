@@ -3,11 +3,35 @@ import { Link } from 'react-router-dom'
 import { useForm } from "react-hook-form"
 import service from "../service/reservaService.js"
 import Consulta from './Consulta.jsx'
+import Modificador from './Modificador.jsx'
 
 export default function Registro() {
     const [action, setAction] = useState("R")
     const [rows, setRows] = useState([])
+    const [item, setItem] = useState(null)
+
     const {register, handleSubmit, formState: { errors }} = useForm()
+
+  const onGuardar = async (data) => {
+      if (!item?.Id) {
+        alert("ID de reserva no definido");
+        return;
+      }
+
+      try {
+        const response = await axios.put(
+          `http://localhost:3001/reservas/${item.Id}`,
+          data
+        );
+        if (response.status === 200) {
+          alert("Actualizado con éxito");
+          setAccion("C");
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Ocurrió un error al actualizar la reserva");
+      }
+  }
 
     const onSubmit = async(data)=>{
         await service.saveReserva(data)
@@ -69,8 +93,13 @@ export default function Registro() {
               )
             }
             {
-              action !== 'R' && (
-                <Consulta rows = {rows} onVolver={onVolver}></Consulta>
+              action === 'C' && (
+                <Consulta rows = {rows} onVolver={onVolver} setItem={setItem} setAction={setAction}></Consulta>
+              )
+            }
+            {
+              action === 'M' && (
+                <Modificador item={item} setAction={setAction} onGuardar={onGuardar}></Modificador>
               )
             }
         </div>
