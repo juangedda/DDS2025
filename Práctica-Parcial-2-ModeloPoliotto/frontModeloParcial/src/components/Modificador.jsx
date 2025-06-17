@@ -2,8 +2,8 @@ import React, {useEffect} from 'react'
 import { useForm } from "react-hook-form"
 import { Link } from 'react-router-dom'
 
-export default function Modificador({item, setAction, onGuardar}) {
-    const {register, handleSubmit, formState: { errors }, reset} = useForm()
+export default function Modificador({item, onGuardar}) {
+    const {register, handleSubmit, formState: { errors }, reset} = useForm({})
 
     const onSubmit = (data) => {
         onGuardar(data)

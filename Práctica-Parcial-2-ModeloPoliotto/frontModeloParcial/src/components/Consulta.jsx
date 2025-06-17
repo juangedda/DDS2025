@@ -1,10 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-export default function Consulta({ rows, onVolver, setItem, setAction}) {
+export default function Consulta({ rows, onVolver, setItem, setAction, onEliminar, onFiltrar, onFiltroChange}) {
   const handleModificar = (e) => {
     setItem(e)
     setAction("M")
+  }
+
+  const handleEliminar = (e) => {
+    onEliminar(e)
   }
 
 
@@ -12,6 +16,18 @@ export default function Consulta({ rows, onVolver, setItem, setAction}) {
     <>
       <div className="container">
         <h5>Consulta</h5>
+            <div className="card shadow-sm py-1 mt-5">
+              <div className="card-body">
+                  <form className="row g-2 align-items-center">
+                      <div className="col-md-11">
+                          <input type="text" onChange={onFiltroChange} className="form-control" placeholder="Buscar reserva por dni..." name="filtro"/>
+                      </div>
+                      <div className="col-md-1">
+                          <button onClick={onFiltrar} type="button" className="btn btn-primary w-100">Filtrar</button>
+                      </div>
+                    </form>
+              </div>
+            </div>
         <table className="table table-striped">
           <thead>
             <tr>
@@ -35,17 +51,16 @@ export default function Consulta({ rows, onVolver, setItem, setAction}) {
                     <td>
                       <button className="btn btn-primary" onClick={() => {handleModificar(e)}}>Modificar</button>
                     </td>
+                    <td>
+                      <button className="btn btn-danger" onClick={() => {handleEliminar(e)}}>Eliminar</button>
+                    </td>
                   </tr>
                 );
               })}
           </tbody>
         </table>
-        <button className="btn btn-secondary" onClick={onVolver}>
-          Volver
-        </button>
-        <Link className="btn btn-primary" to="/">
-          Volver al menu
-        </Link>
+        <button className="btn btn-secondary" onClick={onVolver}>Volver</button>
+        <Link className="btn btn-primary" to="/">Volver al menu</Link>
       </div>
     </>
   );

@@ -4,28 +4,30 @@ import { useForm } from "react-hook-form"
 import service from "../service/reservaService.js"
 import Consulta from './Consulta.jsx'
 import Modificador from './Modificador.jsx'
+import axios from "axios"
 
 export default function Registro() {
-    const [action, setAction] = useState("R")
-    const [rows, setRows] = useState([])
-    const [item, setItem] = useState(null)
+  const [action, setAction] = useState("R")
+  const [rows, setRows] = useState([])
+  const [item, setItem] = useState(null)
+  const [filtro, setFiltro] = useState("")
 
-    const {register, handleSubmit, formState: { errors }} = useForm()
+  const {register, handleSubmit, formState: { errors }} = useForm()
 
   const onGuardar = async (data) => {
-      if (!item?.Id) {
+      if (!item?.id) {
         alert("ID de reserva no definido");
         return;
       }
 
       try {
         const response = await axios.put(
-          `http://localhost:3001/reservas/${item.Id}`,
+          `http://localhost:3001/reservas/${item.id}`,
           data
         );
         if (response.status === 200) {
           alert("Actualizado con éxito");
-          setAccion("C");
+          setAction("C");
         }
       } catch (error) {
         console.error(error);
@@ -46,6 +48,37 @@ export default function Registro() {
 
     const onVolver = ()=>{
       setAction('R')
+    }
+
+    const onConsulta = () => {
+      loadData()
+      setAction("C")
+    }
+
+    const onEliminar = async (data) => {
+      try {
+        const response = await axios.delete(`http://localhost:3001/reservas/${data.id}`)
+        if (response.status === 200) {
+          alert("Eliminado con éxito");
+          loadData()
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Ocurrió un error al eliminar la reserva");
+      }
+    };
+
+    const onFiltroChange = (e) => {
+      setFiltro(e.target.value);
+    };
+    
+    const onFiltrar = async () => {
+      try {
+        const data = await service.getReservasFiltradas(filtro);
+        setRows(data);
+      } catch (error) {
+        console.error("Error al obtener los datos:", error);
+      }
     }
 
   return (
@@ -88,13 +121,14 @@ export default function Registro() {
                           <button type="submit" className="btn btn-primary mx-1">Registrar</button>
                           <button type="reset" className="btn btn-secondary mx-1">Limpiar</button>
                           <Link className="btn btn-danger" to="/">Cancelar</Link>
+                          <button className="btn btn-success mx-1" onClick={onConsulta}>Ir a Consultas</button>
                     </div>
                 </form>
               )
             }
             {
               action === 'C' && (
-                <Consulta rows = {rows} onVolver={onVolver} setItem={setItem} setAction={setAction}></Consulta>
+                <Consulta rows = {rows} onVolver={onVolver} setItem={setItem} setAction={setAction} onEliminar={onEliminar} onFiltrar={onFiltrar} onFiltroChange={onFiltroChange}></Consulta>
               )
             }
             {

@@ -21,4 +21,13 @@ async function saveReserva(data) {
     return response.data;
 }
 
-export default {getReservas, saveReserva, saveReserva}
+const getReservasFiltradas = async (dni) => {
+  let url = URL;
+  if (dni) {
+    url += `?dni=${dni}`;
+  }
+  const { data } = await axios.get(url);
+  return data;
+};
+
+export default {getReservas, saveReserva, getReservasFiltradas}

@@ -1,13 +1,14 @@
 import { DataTypes } from "sequelize";
 
 const ReservaAttributes = {
-    Id: {
+    id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
-        autoincrement: true
+        autoIncrement: true,
+        field: 'Id'
     },
     Dni: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.STRING,
         allowNull: false,
         validate: {
             notEmpty: {
