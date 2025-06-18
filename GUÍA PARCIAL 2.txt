@@ -113,7 +113,27 @@
                             <form onSubmit={handleSubmit(onSubmit)}>
                             <h3>Registro de X</h3>
 
-                            *****************************************************************************************************************************************************************************
+                            
+                            <div className="form-group text-center mt-3">
+                                <button type="submit" className="btn btn-primary mx-1">Registrar</button>
+                                <button type="reset" className="btn btn-secondary mx-1">Limpiar</button>
+                                <Link className="btn btn-danger" to="/">Cancelar</Link>
+                                <button className="btn btn-success mx-1" onClick={onConsulta}>Ir a Consultas</button>
+                            </div>
+                        </form>
+                        )
+                    }
+                    {
+                        action === 'C' && (
+                            <Consulta rows = {rows} onVolver={onVolver}></Consulta>
+                        )
+                    }
+                </div>
+            </>
+        )
+    }
+
+    *****************************************************************************************************************************************************************************
                             EL ID PARA htmlFor e id TIENE QUE SER IGUAL QUE COMO FIGURA EN EL BACK EN EL SERVICE!!!!!!!
                             *****************************************************************************************************************************************************************************
 
@@ -162,24 +182,6 @@
                             *****************************************************************************************************************************************************************************
 
 
-                            <div className="form-group text-center mt-3">
-                                <button type="submit" className="btn btn-primary mx-1">Registrar</button>
-                                <button type="reset" className="btn btn-secondary mx-1">Limpiar</button>
-                                <Link className="btn btn-danger" to="/">Cancelar</Link>
-                                <button className="btn btn-success mx-1" onClick={onConsulta}>Ir a Consultas</button>
-                            </div>
-                        </form>
-                        )
-                    }
-                    {
-                        action === 'C' && (
-                            <Consulta rows = {rows} onVolver={onVolver}></Consulta>
-                        )
-                    }
-                </div>
-            </>
-        )
-    }
 
 10. Consulta.jsx (en caso de que consulta sea hijo de Padre)
 
